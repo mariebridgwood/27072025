@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🦁 U13 Blue Lions 🏉</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1🦁 >U13 Blue Lions 🏉</h1>
+
+<!-- Add links to other repositories  class="active"   -->
+<ul class="nav-list">
+
+  <li><a href="https://mariebridgwood.github.io/Gallery13">Home</a></li>
+
+
+</ul>
+
+
+
+  <div id="gallery" class="gallery"></div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" style="display:none;">
+    <span class="close">&times;</span>
+    <img src="" alt="Enlarged photo">
+    <button class="prev" onclick="changeImage(-1)">&#10094;</button>
+    <button class="next" onclick="changeImage(1)">&#10095;</button>
+  </div>
+
+<script>
+  const imageList = [
+    "DSC_0557.JPG",
+ "DSC_0558.JPG",
+ "DSC_0559.JPG",
+ "DSC_0560.JPG",
+ "DSC_0561.JPG",
+ "DSC_0562.JPG",
+ "DSC_0563.JPG",
+ "DSC_0564.JPG",
+ "DSC_0565.JPG",
+ "DSC_0567.JPG",
+ "DSC_0569.JPG",
+ "DSC_0570.JPG",
+ "DSC_0574.JPG",
+ "DSC_0578.JPG",
+ "DSC_0579.JPG",
+ "DSC_0580.JPG",
+ "DSC_0581.JPG",
+ "DSC_0583.JPG",
+ "DSC_0588.JPG",
+ "DSC_0590.JPG",
+ "DSC_0592.JPG",
+ "DSC_0594.JPG",
+ "DSC_0598.JPG",
+ "DSC_0599.JPG",
+ "DSC_0604.JPG",
+ "DSC_0605.JPG",
+ "DSC_0608.JPG",
+ "DSC_0609.JPG",
+ "DSC_0619.JPG",
+ "DSC_0632.JPG",
+ "DSC_0633.JPG",
+ "DSC_0635.JPG",
+ "DSC_0640.JPG",
+ "DSC_0644.JPG",
+ "DSC_0646.JPG",
+ "DSC_0652.JPG",
+ "DSC_0653.JPG",
+ "DSC_0656.JPG",
+ "DSC_0660.JPG",
+ "DSC_0661.JPG",
+ "DSC_0662.JPG",
+ "DSC_0663.JPG",
+ "DSC_0665.JPG",
+ "DSC_0669.JPG",
+ "DSC_0670.JPG",
+ "DSC_0671.JPG",
+ "DSC_0675.JPG",
+ "DSC_0677.JPG",
+ "DSC_0678.JPG",
+ "DSC_0685.JPG",
+ "DSC_0686.JPG",
+ "DSC_0690.JPG",
+ "DSC_0694.JPG",
+ "DSC_0696.JPG",
+ "DSC_0697.JPG",
+ "DSC_0699.JPG",
+ "DSC_0700.JPG",
+ "DSC_0703.JPG",
+ "DSC_0706.JPG",
+ "DSC_0707.JPG",
+ "DSC_0709.JPG",
+ "DSC_0710.JPG",
+ "DSC_0711.JPG",
+ "DSC_0712.JPG",
+ "DSC_0720.JPG",
+ "DSC_0725.JPG",
+ "DSC_0728.JPG",
+ "DSC_0729.JPG",
+ "DSC_0730.JPG",
+ "DSC_0733.JPG",
+ "DSC_0735.JPG",
+ "DSC_0738.JPG",
+ "DSC_0739.JPG",
+ "DSC_0747.JPG",
+ "DSC_0752.JPG",
+ "DSC_0754.JPG",
+ "DSC_0760.JPG",
+ "DSC_0762.JPG",
+ "DSC_0763.JPG",
+ "DSC_0785.JPG",
+ "DSC_0786.JPG",
+ "DSC_0787.JPG"
+  ];
+
+  const gallery = document.getElementById("gallery");
+  let currentImageIndex = 0;
+
+  // Add images to gallery
+  imageList.forEach((filename, index) => {
+    const photoDiv = document.createElement('div');
+    photoDiv.className = 'photo';
+    photoDiv.innerHTML = `
+      <img src="images/${filename}" alt="${filename}" data-index="${index}">
+      <a href="images/${filename}" download>Download</a>
+    `;
+    gallery.appendChild(photoDiv);
+  });
+
+  const lightbox = document.querySelector('.lightbox');
+  const lightboxImage = document.querySelector('.lightbox img');
+  const closeBtn = document.querySelector('.close');
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+
+  lightboxImage.addEventListener('click', (e) => {
+    e.stopPropagation();
+    lightboxImage.classList.toggle('zoomed');
+  });
+
+  const thumbnails = document.querySelectorAll('.gallery img');
+
+  thumbnails.forEach(thumbnail => {
+    thumbnail.addEventListener('click', openLightbox);
+  });
+
+  function openLightbox(event) {
+    event.preventDefault();
+    currentImageIndex = Number(event.target.dataset.index);
+    updateLightboxImage();
+    lightbox.style.display = 'flex';
+  }
+
+  function updateLightboxImage() {
+    lightboxImage.src = `images/${imageList[currentImageIndex]}`;
+  }
+
+  function closeLightbox() {
+    lightbox.style.display = 'none';
+  }
+
+  function changeImage(direction) {
+    currentImageIndex += direction;
+    if (currentImageIndex < 0) {
+      currentImageIndex = imageList.length - 1;
+    } else if (currentImageIndex >= imageList.length) {
+      currentImageIndex = 0;
+    }
+    updateLightboxImage();
+  }
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target === closeBtn) {
+      closeLightbox();
+    }
+  });
+</script>
+
+
+</body>
+</html>
